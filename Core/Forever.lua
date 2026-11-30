@@ -122,8 +122,9 @@ Confirm("REMOVEQUESTIE_CONFIRM_ALL", L.CONFIRM_ABANDON_ALL, GetAbandonableQuests
 end)
 
 -- Misiones agrupadas por zona (las cabeceras del registro), en su orden. Solo las
--- abandonables, salvo con all (el seguimiento vale para cualquiera)
-local function GetZones(all)
+-- abandonables, salvo con all (el seguimiento vale para cualquiera). Con byColor,
+-- por dificultad (el color del titulo: gris, verde, amarillo, naranja, rojo)
+local function GetZones(all, byColor)
   local zones, order, zone = {}, {}, nil
   for i = 1, C_QuestLog.GetNumQuestLogEntries() do
     local info = C_QuestLog.GetInfo(i)
@@ -131,11 +132,23 @@ local function GetZones(all)
       zone = info.title
     elseif info and zone and not info.isHidden and info.questID and info.questID ~= 0
       and (all or C_QuestLog.CanAbandonQuest(info.questID)) then
-      if not zones[zone] then zones[zone] = {}; order[#order + 1] = zone end
-      table.insert(zones[zone], info.questID)
+      local key = byColor and C_PlayerInfo.GetContentDifficultyQuestForPlayer(info.questID) or zone
+      if not zones[key] then zones[key] = {}; order[#order + 1] = key end
+      local group, level = zones[key], info.difficultyLevel or 0
+      table.insert(group, info.questID)
+      group.lo, group.hi = math.min(group.lo or level, level), math.max(group.hi or level, level)
     end
   end
+  if byColor then table.sort(order) end
   return zones, order
+end
+
+-- Nombre de una dificultad: su rango de niveles con el color del juego, "[12-15]"
+local function ColorName(difficulty, group)
+  local c = GetDifficultyColor(difficulty)
+  local range = group.lo == group.hi and group.lo or (group.lo .. "-" .. group.hi)
+  local function hex(v) return math.floor(v * 255 + 0.5) end
+  return ("|cff%02x%02x%02x[%s]|r"):format(hex(c.r), hex(c.g), hex(c.b), range)
 end
 
 -- Icono a la izquierda del texto, centrado en vertical; el texto se corre la mitad
@@ -163,21 +176,44 @@ local function SetTracked(questID, on)
     C_QuestLog.RemoveQuestWatch(questID)
   end
 end
+-- En cola, una mision cada STEP segundos: el seguimiento se va llenando (o vaciando)
+-- poco a poco. Las que ya estan como se pide se saltan sin esperar; varios clics
+-- seguidos se encadenan en orden, y el ultimo manda
+local STEP = 0.08
+local queue, wanted = {}, {} -- wanted: lo pedido y aun en cola, para que el menu lo marque ya
+local function Pump()
+  while #queue > 0 do
+    local item = table.remove(queue, 1)
+    local questID, on = item[1], item[2]
+    if wanted[questID] == on then wanted[questID] = nil end -- el ultimo pedido de esta mision
+    if IsTracked(questID) ~= on then
+      SetTracked(questID, on)
+      break
+    end
+  end
+  if #queue > 0 then C_Timer.After(STEP, Pump) end
+end
+local function QueueTracked(questID, on)
+  queue[#queue + 1] = { questID, on }
+  wanted[questID] = on
+  if #queue == 1 then C_Timer.After(0, Pump) end
+end
 local function SetTrackedAll(on)
   local zones, order = GetZones(true)
   for _, name in ipairs(order) do
-    for _, questID in ipairs(zones[name]) do SetTracked(questID, on) end
+    for _, questID in ipairs(zones[name]) do QueueTracked(questID, on) end
   end
 end
 
 -- Una casilla por zona: marcada si lo estan todas sus misiones; pulsarla marca o desmarca la zona
-local function ZoneCheckboxes(parent, all, isOn, set)
-  local zones, order = GetZones(all)
+local function ZoneCheckboxes(parent, all, isOn, set, byColor)
+  local zones, order = GetZones(all, byColor)
   if #order == 0 then
     parent:CreateButton(GRAY_FONT_COLOR_CODE .. L.NO_ZONES .. "|r")
   end
-  for _, name in ipairs(order) do
-    local ids = zones[name]
+  for _, key in ipairs(order) do
+    local ids = zones[key]
+    local name = byColor and ColorName(key, ids) or key
     local function AllOn()
       for _, questID in ipairs(ids) do
         if not isOn(questID) then return false end
@@ -205,15 +241,23 @@ local function BuildSelectMenu(_, root)
     wipe(RemoveQuestie_Selections)
     UpdateCheckboxes()
   end)
+  local function IsSelected(questID) return RemoveQuestie_Selections[questID] end
+  local function SetSelected(questID, on) RemoveQuestie_Selections[questID] = on or nil end
   ZoneCheckboxes(root:CreateButton(Icon("Interface\\Icons\\INV_Misc_Map_01") .. L.SELECT_ZONE), false,
-    function(questID) return RemoveQuestie_Selections[questID] end,
-    function(questID, on) RemoveQuestie_Selections[questID] = on or nil end)
+    IsSelected, SetSelected)
+  if C_PlayerInfo and C_PlayerInfo.GetContentDifficultyQuestForPlayer and GetDifficultyColor then
+    ZoneCheckboxes(root:CreateButton(Icon("Interface\\Icons\\INV_Misc_Gem_Variety_01") .. L.SELECT_COLOR), false,
+      IsSelected, SetSelected, true)
+  end
   -- Seguimiento del juego (la casilla de la derecha de cada mision): todas o por zona
   local track = root:CreateButton(Icon("Interface\\Icons\\INV_Misc_Spyglass_03") .. L.TRACKING)
   track:CreateButton(L.TRACK_ALL, function() SetTrackedAll(true) end)
   track:CreateButton(L.UNTRACK_ALL, function() SetTrackedAll(false) end)
   track:CreateDivider()
-  ZoneCheckboxes(track, true, IsTracked, SetTracked)
+  ZoneCheckboxes(track, true, function(questID)
+    if wanted[questID] ~= nil then return wanted[questID] end
+    return IsTracked(questID)
+  end, QueueTracked)
   root:CreateDivider()
   root:CreateButton(Icon("Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew") .. "|cffff4040" .. L.ABANDON_ALL .. "|r", function()
     StaticPopup_Show("REMOVEQUESTIE_CONFIRM_ALL")
