@@ -33,7 +33,7 @@
 ## Uso
 
 - Abre el registro de misiones (`L`), marca las que quieras quitar y pulsa **Abandonar seleccionadas**, o pulsa **Abandonar todas**.
-- En WoW Forever los botones van en una barra fina bajo el registro, de su mismo ancho (cabe en mapas reducidos como Leatrix Maps): **Seleccionar** abre un menú con Seleccionar todas, Deseleccionar todas, Seleccionar zona, Seleccionar por color, Seguimiento, Plegar todo, Desplegar todo y Abandonar todas; **Abandonar (N)** abandona las misiones marcadas.
+- En WoW Forever los botones van en una barra fina bajo el registro, de su mismo ancho (cabe en mapas reducidos como Leatrix Maps): **Seleccionar** abre un menú en dos secciones, Selección (Seleccionar todas, Deseleccionar todas, Seleccionar zona, Seleccionar por color) y Organizar (Seguimiento, y Plegar todo o Desplegar todo según el registro), más Abandonar todas; **Abandonar (N)** abandona las misiones marcadas.
 
 ## Instalación
 

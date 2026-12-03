@@ -231,6 +231,8 @@ end
 -- Menu de "Seleccionar": todas, ninguna, por zona (casillas), seguimiento y, aparte, abandonar todas
 local function BuildSelectMenu(_, root)
   root:CreateTitle(Icon("Interface\\AddOns\\RemoveQuestie\\img\\logo_rq", 16) .. "Remove Questie")
+  root:CreateDivider()
+  root:CreateTitle(L.SECTION_SELECTION)
   root:CreateButton(Icon("Interface\\RaidFrame\\ReadyCheck-Ready") .. L.SELECT_ALL, function()
     for _, quest in ipairs(GetAbandonableQuests()) do
       RemoveQuestie_Selections[quest.questID] = true
@@ -249,6 +251,8 @@ local function BuildSelectMenu(_, root)
     ZoneCheckboxes(root:CreateButton(Icon("Interface\\Icons\\INV_Misc_Gem_Variety_01") .. L.SELECT_COLOR), false,
       IsSelected, SetSelected, true)
   end
+  root:CreateDivider()
+  root:CreateTitle(L.SECTION_ORGANIZE)
   -- Seguimiento del juego (la casilla de la derecha de cada mision): todas o por zona
   local track = root:CreateButton(Icon("Interface\\Icons\\INV_Misc_Spyglass_03") .. L.TRACKING)
   track:CreateButton(L.TRACK_ALL, function() SetTrackedAll(true) end)
@@ -267,8 +271,18 @@ local function BuildSelectMenu(_, root)
       end
     end
   end
-  root:CreateButton(Icon("Interface\\Buttons\\UI-MinusButton-Up") .. L.COLLAPSE_ALL, function() SetAllCollapsed(true) end)
-  root:CreateButton(Icon("Interface\\Buttons\\UI-PlusButton-Up") .. L.EXPAND_ALL, function() SetAllCollapsed(false) end)
+  -- Una sola opcion: pliega si queda alguna zona abierta; si estan todas plegadas, despliega.
+  -- shortcut: el texto se fija al abrir el menu; no cambia si se pliega a mano con el menu abierto
+  local anyExpanded = false
+  for i = 1, C_QuestLog.GetNumQuestLogEntries() do
+    local info = C_QuestLog.GetInfo(i)
+    if info and info.isHeader and not info.isCollapsed then anyExpanded = true break end
+  end
+  if anyExpanded then
+    root:CreateButton(Icon("Interface\\Buttons\\UI-MinusButton-Up") .. L.COLLAPSE_ALL, function() SetAllCollapsed(true) end)
+  else
+    root:CreateButton(Icon("Interface\\Buttons\\UI-PlusButton-Up") .. L.EXPAND_ALL, function() SetAllCollapsed(false) end)
+  end
   root:CreateDivider()
   root:CreateButton(Icon("Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew") .. "|cffff4040" .. L.ABANDON_ALL .. "|r", function()
     StaticPopup_Show("REMOVEQUESTIE_CONFIRM_ALL")

@@ -33,7 +33,7 @@
 ## Usage
 
 - Open the quest log (`L`), tick the quests you want to drop and press **Abandon Selected**, or press **Abandon All**.
-- In WoW Forever the buttons sit in a thin bar under the quest log, as wide as it (fits small maps like Leatrix Maps): **Select** opens a menu with Select All, Unselect All, Select Zone, Select by Color, Tracking, Collapse All, Expand All and Abandon All; **Abandon (N)** abandons the ticked quests.
+- In WoW Forever the buttons sit in a thin bar under the quest log, as wide as it (fits small maps like Leatrix Maps): **Select** opens a menu in two sections, Selection (Select All, Unselect All, Select Zone, Select by Color) and Organize (Tracking, and Collapse All or Expand All depending on the log), plus Abandon All; **Abandon (N)** abandons the ticked quests.
 
 ## Installation
 
