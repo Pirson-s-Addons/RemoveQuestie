@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Zaznacz wszystkie zadania, żadne lub z danej strefy. Tak
 L["TRACKING"] = "Śledzenie"
 L["TRACK_ALL"] = "Śledź wszystkie"
 L["UNTRACK_ALL"] = "Nie śledź żadnego"
+L["COLLAPSE_ALL"] = "Zwiń wszystko"
+L["EXPAND_ALL"] = "Rozwiń wszystko"
 L["ABANDON_TOOLTIP"] = "Porzuca zaznaczone zadania. Najpierw pyta."

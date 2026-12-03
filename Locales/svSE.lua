@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Markera alla uppdrag, inga eller de i en zon. Spåra elle
 L["TRACKING"] = "Spårning"
 L["TRACK_ALL"] = "Spåra alla"
 L["UNTRACK_ALL"] = "Sluta spåra alla"
+L["COLLAPSE_ALL"] = "Fäll ihop alla"
+L["EXPAND_ALL"] = "Fäll ut alla"
 L["ABANDON_TOOLTIP"] = "Överger de markerade uppdragen. Frågar först."

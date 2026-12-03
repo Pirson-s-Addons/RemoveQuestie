@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Označí všechny úkoly, žádný nebo úkoly zóny. Tak
 L["TRACKING"] = "Sledování"
 L["TRACK_ALL"] = "Sledovat vše"
 L["UNTRACK_ALL"] = "Nesledovat nic"
+L["COLLAPSE_ALL"] = "Sbalit vše"
+L["EXPAND_ALL"] = "Rozbalit vše"
 L["ABANDON_TOOLTIP"] = "Opustí označené úkoly. Nejdřív se zeptá."

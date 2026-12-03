@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "選擇全部任務、全不選或某個區域的任務。
 L["TRACKING"] = "追蹤"
 L["TRACK_ALL"] = "追蹤全部"
 L["UNTRACK_ALL"] = "取消追蹤全部"
+L["COLLAPSE_ALL"] = "全部摺疊"
+L["EXPAND_ALL"] = "全部展開"
 L["ABANDON_TOOLTIP"] = "放棄勾選的任務，會先確認。"

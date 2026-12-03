@@ -258,6 +258,17 @@ local function BuildSelectMenu(_, root)
     if wanted[questID] ~= nil then return wanted[questID] end
     return IsTracked(questID)
   end, QueueTracked)
+  -- Plegar o desplegar todas las cabeceras (zonas) del registro, como el clic en cada una
+  local function SetAllCollapsed(collapse)
+    for i = C_QuestLog.GetNumQuestLogEntries(), 1, -1 do -- hacia atras: plegar no mueve los indices de antes
+      local info = C_QuestLog.GetInfo(i)
+      if info and info.isHeader and info.isCollapsed ~= collapse then
+        if collapse then CollapseQuestHeader(i) else ExpandQuestHeader(i) end
+      end
+    end
+  end
+  root:CreateButton(Icon("Interface\\Buttons\\UI-MinusButton-Up") .. L.COLLAPSE_ALL, function() SetAllCollapsed(true) end)
+  root:CreateButton(Icon("Interface\\Buttons\\UI-PlusButton-Up") .. L.EXPAND_ALL, function() SetAllCollapsed(false) end)
   root:CreateDivider()
   root:CreateButton(Icon("Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew") .. "|cffff4040" .. L.ABANDON_ALL .. "|r", function()
     StaticPopup_Show("REMOVEQUESTIE_CONFIRM_ALL")

@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Spunta tutte le missioni, nessuna o quelle di una zona. A
 L["TRACKING"] = "Monitoraggio"
 L["TRACK_ALL"] = "Monitora tutte"
 L["UNTRACK_ALL"] = "Non monitorare nessuna"
+L["COLLAPSE_ALL"] = "Comprimi tutto"
+L["EXPAND_ALL"] = "Espandi tutto"
 L["ABANDON_TOOLTIP"] = "Abbandona le missioni spuntate. Chiede conferma."

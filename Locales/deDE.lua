@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Alle Quests, keine oder die einer Zone markieren. Auch Qu
 L["TRACKING"] = "Verfolgung"
 L["TRACK_ALL"] = "Alle verfolgen"
 L["UNTRACK_ALL"] = "Keine verfolgen"
+L["COLLAPSE_ALL"] = "Alle einklappen"
+L["EXPAND_ALL"] = "Alle ausklappen"
 L["ABANDON_TOOLTIP"] = "Bricht die markierten Quests ab. Fragt vorher nach."

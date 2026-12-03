@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "حدد كل المهام أو لا شيء أو مهام �
 L["TRACKING"] = "التتبع"
 L["TRACK_ALL"] = "تتبع الكل"
 L["UNTRACK_ALL"] = "إلغاء تتبع الكل"
+L["COLLAPSE_ALL"] = "طي الكل"
+L["EXPAND_ALL"] = "توسيع الكل"
 L["ABANDON_TOOLTIP"] = "يتخلى عن المهام المحددة. يسأل أولاً."

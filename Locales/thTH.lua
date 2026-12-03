@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "เลือกเควสทั้งหมด ไม�
 L["TRACKING"] = "ติดตาม"
 L["TRACK_ALL"] = "ติดตามทั้งหมด"
 L["UNTRACK_ALL"] = "เลิกติดตามทั้งหมด"
+L["COLLAPSE_ALL"] = "ยุบทั้งหมด"
+L["EXPAND_ALL"] = "ขยายทั้งหมด"
 L["ABANDON_TOOLTIP"] = "ละทิ้งเควสที่ทำเครื่องหมาย จะถามก่อน"

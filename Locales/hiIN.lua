@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "सभी क्वेस्ट, कोई नहीं �
 L["TRACKING"] = "ट्रैकिंग"
 L["TRACK_ALL"] = "सभी ट्रैक करें"
 L["UNTRACK_ALL"] = "सभी की ट्रैकिंग हटाएँ"
+L["COLLAPSE_ALL"] = "सभी समेटें"
+L["EXPAND_ALL"] = "सभी फैलाएँ"
 L["ABANDON_TOOLTIP"] = "चिह्नित क्वेस्ट छोड़ें। पहले पूछता है।"

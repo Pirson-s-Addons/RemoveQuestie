@@ -31,4 +31,6 @@ L["SELECT_TOOLTIP"] = "Select all quests, none, or those of a zone. Also track o
 L["TRACKING"] = "Tracking"
 L["TRACK_ALL"] = "Track All"
 L["UNTRACK_ALL"] = "Untrack All"
+L["COLLAPSE_ALL"] = "Collapse All"
+L["EXPAND_ALL"] = "Expand All"
 L["ABANDON_TOOLTIP"] = "Abandon the checked quests. Asks first."

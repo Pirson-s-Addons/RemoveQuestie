@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Marca todas las misiones, ninguna o las de una zona. Tamb
 L["TRACKING"] = "Seguimiento"
 L["TRACK_ALL"] = "Seguir todas"
 L["UNTRACK_ALL"] = "Dejar de seguir todas"
+L["COLLAPSE_ALL"] = "Plegar todo"
+L["EXPAND_ALL"] = "Desplegar todo"
 L["ABANDON_TOOLTIP"] = "Abandona las misiones marcadas. Pregunta antes."

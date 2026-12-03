@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Chọn tất cả nhiệm vụ, không chọn hoặc nhi�
 L["TRACKING"] = "Theo dõi"
 L["TRACK_ALL"] = "Theo dõi tất cả"
 L["UNTRACK_ALL"] = "Bỏ theo dõi tất cả"
+L["COLLAPSE_ALL"] = "Thu gọn tất cả"
+L["EXPAND_ALL"] = "Mở rộng tất cả"
 L["ABANDON_TOOLTIP"] = "Hủy bỏ các nhiệm vụ đã đánh dấu. Sẽ hỏi trước."

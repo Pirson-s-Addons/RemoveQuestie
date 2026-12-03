@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Merk alle oppdrag, ingen eller de i en sone. Spor eller s
 L["TRACKING"] = "Sporing"
 L["TRACK_ALL"] = "Spor alle"
 L["UNTRACK_ALL"] = "Slutt å spore alle"
+L["COLLAPSE_ALL"] = "Slå sammen alle"
+L["EXPAND_ALL"] = "Utvid alle"
 L["ABANDON_TOOLTIP"] = "Forlater de merkede oppdragene. Spør først."

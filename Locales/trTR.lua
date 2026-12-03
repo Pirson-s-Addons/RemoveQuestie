@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Tüm görevleri, hiçbirini veya bir bölgenin görevleri
 L["TRACKING"] = "Takip"
 L["TRACK_ALL"] = "Hepsini takip et"
 L["UNTRACK_ALL"] = "Hiçbirini takip etme"
+L["COLLAPSE_ALL"] = "Tümünü daralt"
+L["EXPAND_ALL"] = "Tümünü genişlet"
 L["ABANDON_TOOLTIP"] = "İşaretli görevleri bırakır. Önce sorar."

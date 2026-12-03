@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "すべてのクエスト、なし、またはゾーンの
 L["TRACKING"] = "追跡"
 L["TRACK_ALL"] = "すべて追跡"
 L["UNTRACK_ALL"] = "すべて追跡解除"
+L["COLLAPSE_ALL"] = "すべて折りたたむ"
+L["EXPAND_ALL"] = "すべて展開"
 L["ABANDON_TOOLTIP"] = "チェックしたクエストを放棄します。先に確認します。"

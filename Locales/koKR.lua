@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "모든 퀘스트, 없음 또는 지역별 퀘스트를 �
 L["TRACKING"] = "추적"
 L["TRACK_ALL"] = "모두 추적"
 L["UNTRACK_ALL"] = "모두 추적 해제"
+L["COLLAPSE_ALL"] = "모두 접기"
+L["EXPAND_ALL"] = "모두 펼치기"
 L["ABANDON_TOOLTIP"] = "선택한 퀘스트를 포기합니다. 먼저 확인합니다."

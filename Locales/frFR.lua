@@ -29,4 +29,6 @@ L["SELECT_TOOLTIP"] = "Coche toutes les quêtes, aucune ou celles d'une zone. Pe
 L["TRACKING"] = "Suivi"
 L["TRACK_ALL"] = "Tout suivre"
 L["UNTRACK_ALL"] = "Ne plus rien suivre"
+L["COLLAPSE_ALL"] = "Tout réduire"
+L["EXPAND_ALL"] = "Tout développer"
 L["ABANDON_TOOLTIP"] = "Abandonne les quêtes cochées. Demande confirmation."
