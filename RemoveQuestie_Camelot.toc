@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Version: 1.18
+## Version: 1.19
 ## Author: Pirson
 
 ## IconTexture: Interface\AddOns\RemoveQuestie\img\logo_rq
